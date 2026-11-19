@@ -5,7 +5,7 @@ import model.Node;
 public interface Tree {
 
     void insert(Node node);
-    void search(Node node);
+    boolean search(Node node);
     void delete(Node node);
     void showTree();
 }
