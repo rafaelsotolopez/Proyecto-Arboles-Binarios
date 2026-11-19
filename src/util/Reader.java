@@ -16,7 +16,7 @@ public class Reader {
                 num = Integer.parseInt(aux);
             } catch (NumberFormatException e) {
                 notApproved=true;
-                System.out.print("\tPlease, introduce solo números y sin decimales: ");
+                System.out.print("\tPlease, enter a integer number: ");
             }
         } while (notApproved);
 
@@ -34,7 +34,7 @@ public class Reader {
                 num = Float.parseFloat(aux);
             } catch (NumberFormatException e) {
                 notApproved=true;
-                System.out.print("\tPor favor, introduce solo números: ");
+                System.out.print("\tPlease, enter a floating-point number: ");
             }
         } while (notApproved);
 
