@@ -8,6 +8,8 @@ public class Print {
         System.out.print("============================================================\n");
     }
 
+
+
     public static void mainMenu() {
         System.out.print("\n");
         System.out.print("\tMAIN MENU:\n");
@@ -20,10 +22,14 @@ public class Print {
         System.out.print("\tPlease, select an option: ");
     }
 
-    public static void AVLTreeMenu() {
+    private static void header(String title) {
         System.out.print("\n");
-        System.out.print("\tAVL MENU:\n");
+        System.out.print("\t" + title + "\n");
         System.out.print("------------------------------------------\n");
+    }
+
+    public static void AVLTreeMenu() {
+        header("AVL MENU:");
         System.out.print("\t1. Insert a key\n");
         System.out.print("\t2. Search a key\n");
         System.out.print("\t3. Delete a key\n");
@@ -34,9 +40,7 @@ public class Print {
     }
 
     public static void RedBlackTreeMenu() {
-        System.out.print("\n");
-        System.out.print("\tRED-BLACK TREE MENU:\n");
-        System.out.print("------------------------------------------\n");
+        header("RED-BLACK TREE MENU:");
         System.out.print("\t1. Insert a key\n");
         System.out.print("\t2. Search a key\n");
         System.out.print("\t3. Delete a key\n");
@@ -47,9 +51,7 @@ public class Print {
     }
 
     public static void arithmeticExpressionTreeMenu() {
-        System.out.print("\n");
-        System.out.print("\tARITHMETIC EXPRESSION TREE:\n");
-        System.out.print("------------------------------------------\n");
+        header("ARITHMETIC EXPRESSION TREE:");
         System.out.print("\t1. Insert a key\n");
         System.out.print("\t2. Search a key\n");
         System.out.print("\t3. Delete a key\n");
