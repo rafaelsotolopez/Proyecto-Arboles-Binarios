@@ -10,5 +10,4 @@ public abstract class Node {
         this.left = left;
         this.right = right;
     }
-
 }
