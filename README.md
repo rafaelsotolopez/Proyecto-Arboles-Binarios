@@ -55,7 +55,3 @@ src/
 ├── service/   # Árboles y algoritmos
 └── util/      # Impresión y lectura de entradas
 ```
-
-## Archivos ignorados
-
-El `.gitignore` excluye bytecode (`*.class`), salidas de compilación (`out/`, `build/`, `target/`), configuraciones locales de IntelliJ, Eclipse y NetBeans, caché de Gradle, registros y paquetes generados. El código fuente y los recursos dentro de `src/` se mantienen bajo control de versiones.
