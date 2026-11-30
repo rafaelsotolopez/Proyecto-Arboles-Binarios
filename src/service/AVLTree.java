@@ -21,8 +21,8 @@ public class AVLTree{
     }
 
     private void updateHeight(AVLNode node){
-        int hLeft=height(node.getLeft());
-        int hRight=height(node.getRight());
+        int hLeft=height(node.left);
+        int hRight=height(node.right);
         node.setLevel(Math.max(hLeft,hRight)+1);
     }
 
@@ -31,12 +31,12 @@ public class AVLTree{
             return new AVLNode(key,null,null,0);
         }
 
-        if(key<current.getKey()){
-            current.setLeft(insertRec(key,current.getLeft()));
-        }else if(key>current.getKey()){
-            current.setRight(insertRec(key,current.getRight()));
+        if(key<current.key){
+            current.left = insertRec(key,current.left);
+        }else if(key>current.key){
+            current.right = insertRec(key,current.right);
         }
-        // Si key == current.getKey(), se ignora para evitar duplicados
+        // Si key == current.key, se ignora para evitar duplicados
 
         return balance((AVLNode)current);
     }
@@ -46,21 +46,21 @@ public class AVLTree{
             return null;
         }
 
-        if(key<current.getKey()){
-            current.setLeft(deleteRec(key,current.getLeft()));
-        }else if(key>current.getKey()){
-            current.setRight(deleteRec(key,current.getRight()));
+        if(key<current.key){
+            current.left = deleteRec(key,current.left);
+        }else if(key>current.key){
+            current.right = deleteRec(key,current.right);
         }else{
             // Nodo encontrado: 0, 1 o 2 hijos
-            if(current.getLeft()!=null && current.getRight()!=null){
-                AVLNode minRight=findMin((AVLNode)current.getRight());
+            if(current.left!=null && current.right!=null){
+                AVLNode minRight=findMin((AVLNode)current.right);
                 // Si tu Node no tiene setKey, reemplaza el nodo en vez de mutar key
-                current.setRight(deleteRec(minRight.getKey(),current.getRight()));
-                minRight.setLeft(current.getLeft());
-                minRight.setRight(current.getRight());
+                current.right = deleteRec(minRight.key,current.right);
+                minRight.left = current.left;
+                minRight.right = current.right;
                 current=minRight;
             }else{
-                current=(current.getLeft()!=null)?current.getLeft():current.getRight();
+                current=(current.left!=null)?current.left:current.right;
             }
         }
 
@@ -72,8 +72,8 @@ public class AVLTree{
 
     private AVLNode findMin(AVLNode node){
         Node aux=node;
-        while(aux.getLeft()!=null){
-            aux=aux.getLeft();
+        while(aux.left!=null){
+            aux=aux.left;
         }
         return (AVLNode)aux;
     }
@@ -81,17 +81,17 @@ public class AVLTree{
     private AVLNode balance(AVLNode node){
         if(node==null) return null;
 
-        int hLeft=height(node.getLeft());
-        int hRight=height(node.getRight());
+        int hLeft=height(node.left);
+        int hRight=height(node.right);
 
         if(hLeft-hRight>MAX_DESBALANCE){
-            if(height(node.getLeft().getLeft())>=height(node.getLeft().getRight())){
+            if(height(node.left.left)>=height(node.left.right)){
                 node=rotateRight(node);
             }else{
                 node=doubleRotateLeftRight(node);
             }
         }else if(hRight-hLeft>MAX_DESBALANCE){
-            if(height(node.getRight().getRight())>=height(node.getRight().getLeft())){
+            if(height(node.right.right)>=height(node.right.left)){
                 node=rotateLeft(node);
             }else{
                 node=doubleRotateRightLeft(node);
@@ -104,9 +104,9 @@ public class AVLTree{
 
     // Rotacion simple a la derecha (Caso Izquierda-Izquierda)
     private AVLNode rotateRight(AVLNode k2){
-        AVLNode k1=(AVLNode)k2.getLeft();
-        k2.setLeft(k1.getRight());
-        k1.setRight(k2);
+        AVLNode k1=(AVLNode)k2.left;
+        k2.left = k1.right;
+        k1.right = k2;
 
         updateHeight(k2);
         updateHeight(k1);
@@ -115,9 +115,9 @@ public class AVLTree{
 
     // Rotacion simple a la izquierda (Caso Derecha-Derecha)
     private AVLNode rotateLeft(AVLNode k1){
-        AVLNode k2=(AVLNode)k1.getRight();
-        k1.setRight(k2.getLeft());
-        k2.setLeft(k1);
+        AVLNode k2=(AVLNode)k1.right;
+        k1.right = k2.left;
+        k2.left = k1;
 
         updateHeight(k1);
         updateHeight(k2);
@@ -126,13 +126,13 @@ public class AVLTree{
 
     // Rotacion doble Izquierda-Derecha
     private AVLNode doubleRotateLeftRight(AVLNode k3){
-        k3.setLeft(rotateLeft((AVLNode)k3.getLeft()));
+        k3.left = rotateLeft((AVLNode)k3.left);
         return rotateRight(k3);
     }
 
     // Rotacion doble Derecha-Izquierda
     private AVLNode doubleRotateRightLeft(AVLNode k1){
-        k1.setRight(rotateRight((AVLNode)k1.getRight()));
+        k1.right = rotateRight((AVLNode)k1.right);
         return rotateLeft(k1);
     }
 }
