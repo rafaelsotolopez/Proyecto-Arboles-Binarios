@@ -22,6 +22,26 @@ public class ArithmeticExpressionTree{
 
 	public boolean isEmpty(){return root==null;}
 
+	/** Muestra el árbol de expresión con una representación jerárquica. */
+	public void showTree(){
+		System.out.print("\n");
+		if(root==null){
+			System.out.print("(árbol vacío; ingresa una expresión primero)\n");
+			return;
+		}
+		show(root,"",true);
+	}
+
+	private void show(ExpressionNode node,String prefix,boolean last){
+		if(node==null)return;
+		System.out.print(prefix+(last?"└── ":"├── ")+node.getValue()+"\n");
+		String childPrefix=prefix+(last?"    ":"│   ");
+		if(node.getLeft()!=null||node.getRight()!=null){
+			show(node.getLeft(),childPrefix,false);
+			show(node.getRight(),childPrefix,true);
+		}
+	}
+
 	/**
 	 * Etapa 1: recibe una expresion aritmetica en notacion infija, la convierte
 	 * a tokens postfijos respetando precedencia y parentesis, y construye el arbol

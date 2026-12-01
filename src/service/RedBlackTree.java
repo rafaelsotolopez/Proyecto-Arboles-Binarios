@@ -349,8 +349,9 @@ public class RedBlackTree implements Tree {
 
     @Override
     public void showTree() {
+        System.out.print("\n");
         if (root == null) {
-            System.out.println("(árbol vacío)");
+            System.out.print("(árbol vacío)\n");
             return;
         }
 
@@ -362,7 +363,7 @@ public class RedBlackTree implements Tree {
             return;
         }
 
-        System.out.println(prefix + (last ? "└── " : "├── ") + node.key + " (" + node.color + ")");
+        System.out.print(prefix + (last ? "└── " : "├── ") + node.key + " (" + node.color + ")\n");
         String childPrefix = prefix + (last ? "    " : "│   ");
         if (node.left != null || node.right != null) {
             show(left(node), childPrefix, false);

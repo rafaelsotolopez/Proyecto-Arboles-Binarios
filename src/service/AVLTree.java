@@ -15,6 +15,34 @@ public class AVLTree{
         root=deleteRec(key,root);
     }
 
+    public boolean search(int key) {
+        Node current = root;
+        while (current != null) {
+            if (key == current.key) return true;
+            current = key < current.key ? current.left : current.right;
+        }
+        return false;
+    }
+
+    public void showTree() {
+        System.out.print("\n");
+        if (root == null) {
+            System.out.print("(árbol vacío)\n");
+            return;
+        }
+        show(root, "", true);
+    }
+
+    private void show(AVLNode node, String prefix, boolean last) {
+        if (node == null) return;
+        System.out.print(prefix + (last ? "└── " : "├── ") + node.key + "\n");
+        String childPrefix = prefix + (last ? "    " : "│   ");
+        if (node.left != null || node.right != null) {
+            show((AVLNode) node.left, childPrefix, false);
+            show((AVLNode) node.right, childPrefix, true);
+        }
+    }
+
     private int height(Node node){
         if(node==null) return -1;
         return ((AVLNode)node).getLevel();
