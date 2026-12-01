@@ -19,10 +19,10 @@ public class MainMenu {
             }
 
             switch (option) {
-                case 1 -> {AVLTreeMenu.run();}
-                case 2 -> {RedBlackTreeMenu.run();}
-                case 3 -> {ArithmeticTreeMenu.run();}
-                case 4 -> {Print.exit();return;}
+                case 1 -> { AVLTreeMenu.run(); }
+                case 2 -> { RedBlackTreeMenu.run(); }
+                case 3 -> { ArithmeticTreeMenu.run(); }
+                case 4 -> { Print.exit(); return; }
             }
         }
     }
