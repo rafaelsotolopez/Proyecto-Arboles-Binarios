@@ -7,22 +7,28 @@ import java.util.List;
 import model.ExpressionNode;
 
 /**
- * Arbol de expresion aritmetica basado en tres etapas con Notacion Polaca Inversa (RPN):
- * 1. Conversion de la expresion infija ingresada a arbol binario de expresion.
- * 2. Recorrido en postorden del arbol para obtener la Notacion Polaca Inversa.
- * 3. Resolucion de la expresion RPN utilizando una pila.
+ * Construye y resuelve árboles binarios a partir de expresiones aritméticas.
+ * Convierte la expresión infija a postfija, organiza sus tokens en un árbol,
+ * obtiene la notación polaca inversa mediante postorden y evalúa esa secuencia
+ * con una pila. Reconoce números enteros y decimales, paréntesis y los
+ * operadores {@code +}, {@code -}, {@code *}, {@code /} y {@code ^}.
  */
 public class ArithmeticExpressionTree{
+	/** Raíz de la expresión cargada, o {@code null} cuando no hay expresión. */
 	private ExpressionNode root;
+	/** Última secuencia postfija producida por la conversión o el recorrido. */
 	private List<String> lastPostfix=new ArrayList<>();
 
+	/** @return raíz del árbol de expresión actual */
 	public ExpressionNode getRoot(){return root;}
 
+	/** @return copia de la última expresión guardada en notación postfija */
 	public List<String> getLastPostfix(){return new ArrayList<>(lastPostfix);}
 
+	/** @return {@code true} si todavía no se ha construido un árbol */
 	public boolean isEmpty(){return root==null;}
 
-	/** Muestra el árbol de expresión con una representación jerárquica. */
+	/** Imprime el árbol de expresión con sangrías que representan sus ramas. */
 	public void showTree(){
 		System.out.print("\n");
 		if(root==null){
@@ -32,6 +38,7 @@ public class ArithmeticExpressionTree{
 		show(root,"",true);
 	}
 
+	/** Recorre e imprime una rama del árbol con su posición visual. */
 	private void show(ExpressionNode node,String prefix,boolean last){
 		if(node==null)return;
 		System.out.print(prefix+(last?"└── ":"├── ")+node.getValue()+"\n");
@@ -43,9 +50,14 @@ public class ArithmeticExpressionTree{
 	}
 
 	/**
-	 * Etapa 1: recibe una expresion aritmetica en notacion infija, la convierte
-	 * a tokens postfijos respetando precedencia y parentesis, y construye el arbol
-	 * utilizando una pila de nodos.
+	 * Convierte una expresión infija en un árbol binario usando una pila de nodos.
+	 * La conversión a postfija toma en cuenta la precedencia de operadores y los
+	 * paréntesis. Los operadores unarios y la multiplicación implícita no forman
+	 * parte de la sintaxis que reconoce esta implementación.
+	 *
+	 * @param infixExpression expresión escrita en notación infija
+	 * @return raíz del árbol recién construido
+	 * @throws IllegalArgumentException si la entrada no puede convertirse en un árbol
 	 */
 	public ExpressionNode buildFromInfix(String infixExpression){
 		List<String> tokens=tokenize(infixExpression);
@@ -56,8 +68,12 @@ public class ArithmeticExpressionTree{
 	}
 
 	/**
-	 * Construye el arbol de expresion a partir de una lista de tokens en postfija.
-	 * Al leer un operador, desapila primero el hijo derecho y luego el izquierdo.
+	 * Construye el árbol a partir de tokens en notación postfija. Para cada
+	 * operador, toma primero el operando derecho y después el izquierdo de la pila.
+	 *
+	 * @param postfixTokens tokens de la expresión en notación postfija
+	 * @return raíz del árbol construido
+	 * @throws IllegalArgumentException si los operandos no forman una expresión válida
 	 */
 	public ExpressionNode buildFromPostfix(List<String> postfixTokens){
 		Deque<ExpressionNode> nodeStack=new ArrayDeque<>();
@@ -84,8 +100,9 @@ public class ArithmeticExpressionTree{
 	}
 
 	/**
-	 * Etapa 2: recorre el arbol en postorden (izquierda, derecha, raiz) para
-	 * generar la Notacion Polaca Inversa.
+	 * Recorre el árbol en postorden y devuelve su representación RPN.
+	 *
+	 * @return tokens en orden izquierda, derecha y raíz
 	 */
 	public List<String> toPostorderRPN(){
 		List<String> rpn=new ArrayList<>();
@@ -94,6 +111,7 @@ public class ArithmeticExpressionTree{
 		return rpn;
 	}
 
+	/** Añade a la secuencia los valores de una rama en orden postorden. */
 	private void postorderTraversal(ExpressionNode node,List<String> rpn){
 		if(node==null){
 			return;
@@ -104,7 +122,12 @@ public class ArithmeticExpressionTree{
 	}
 
 	/**
-	 * Etapa 3: resuelve la expresion en Notacion Polaca Inversa usando una pila.
+	 * Evalúa tokens RPN aplicando cada operador a sus dos operandos más recientes.
+	 *
+	 * @param rpnTokens expresión en notación polaca inversa
+	 * @return resultado numérico de la expresión
+	 * @throws IllegalArgumentException si la secuencia no contiene una expresión completa
+	 * @throws ArithmeticException si ocurre una división entre cero
 	 */
 	public double evaluateRPN(List<String> rpnTokens){
 		Deque<Double> valueStack=new ArrayDeque<>();
@@ -130,7 +153,10 @@ public class ArithmeticExpressionTree{
 	}
 
 	/**
-	 * Atajo para resolver directamente la expresion actualmente cargada en el arbol.
+	 * Genera la RPN del árbol actual y evalúa su resultado.
+	 *
+	 * @return resultado numérico de la expresión cargada
+	 * @throws IllegalStateException si todavía no se ha construido una expresión
 	 */
 	public double resolveCurrentExpression(){
 		if(root==null){
@@ -140,9 +166,7 @@ public class ArithmeticExpressionTree{
 		return evaluateRPN(rpn);
 	}
 
-	/**
-	 * Separa la cadena de entrada en numeros (enteros o decimales), operadores y parentesis.
-	 */
+	/** Separa la entrada en números, operadores y paréntesis. */
 	private List<String> tokenize(String expr){
 		if(expr==null || expr.trim().isEmpty()){
 			throw new IllegalArgumentException("La expresion no puede estar vacia");
@@ -188,9 +212,7 @@ public class ArithmeticExpressionTree{
 		return tokens;
 	}
 
-	/**
-	 * Convierte tokens en notacion infija a notacion postfija usando pila de operadores.
-	 */
+	/** Convierte tokens infijos a postfijos con una pila de operadores. */
 	private List<String> infixToPostfix(List<String> tokens){
 		List<String> output=new ArrayList<>();
 		Deque<String> opStack=new ArrayDeque<>();
@@ -229,6 +251,7 @@ public class ArithmeticExpressionTree{
 		return output;
 	}
 
+	/** Devuelve el nivel de precedencia usado al ordenar operadores. */
 	private int precedence(String op){
 		switch(op){
 			case "^":
@@ -244,15 +267,18 @@ public class ArithmeticExpressionTree{
 		}
 	}
 
+	/** Indica si el operador se agrupa desde la derecha. */
 	private boolean isRightAssociative(String op){
 		return op.equals("^");
 	}
 
+	/** Indica si el token corresponde a uno de los operadores admitidos. */
 	private boolean isOperator(String token){
 		return token.equals("+") || token.equals("-") || token.equals("*")
 				|| token.equals("/") || token.equals("^");
 	}
 
+	/** Aplica un operador binario a sus operandos izquierdo y derecho. */
 	private double applyOperator(String op,double left,double right){
 		switch(op){
 			case "+":

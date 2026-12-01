@@ -4,15 +4,29 @@ import model.Color;
 import model.Node;
 import model.RBNode;
 
-/** Árbol binario de búsqueda balanceado mediante las reglas Red-Black. */
+/**
+ * Árbol binario de búsqueda que usa colores y rotaciones para conservar las
+ * propiedades Red-Black después de insertar o eliminar nodos.
+ */
 public class RedBlackTree implements Tree {
+    /** Raíz actual del árbol, o {@code null} cuando está vacío. */
     private RBNode root;
+    /** Cantidad de claves almacenadas en esta instancia. */
     private int size;
 
+    /** @return cantidad de claves que contiene el árbol */
     public int getSize() {
         return size;
     }
 
+    /**
+     * Inserta la clave del nodo indicado y repara las propiedades de color y
+     * balance. Las claves repetidas se omiten. Si el argumento no es un nodo
+     * Red-Black, se crea internamente un nodo del tipo requerido.
+     *
+     * @param item nodo cuya clave se desea insertar
+     * @throws IllegalArgumentException si el nodo recibido es {@code null}
+     */
     @Override
     public void insert(Node item) {
         if (item == null) {
@@ -55,6 +69,12 @@ public class RedBlackTree implements Tree {
         fixAfterInsert(inserted);
     }
 
+    /**
+     * Comprueba si el árbol contiene la clave del nodo indicado.
+     *
+     * @param item nodo que aporta la clave para la búsqueda
+     * @return {@code true} cuando la clave está presente
+     */
     @Override
     public boolean search(Node item) {
         if (item == null) {
@@ -64,6 +84,7 @@ public class RedBlackTree implements Tree {
         return find(item.key) != null;
     }
 
+    /** Busca y devuelve el nodo que contiene la clave, si existe. */
     private RBNode find(int key) {
         RBNode current = root;
         while (current != null && current.key != key) {
@@ -73,6 +94,12 @@ public class RedBlackTree implements Tree {
         return current;
     }
 
+    /**
+     * Elimina del árbol la clave indicada y corrige el balance cuando el nodo
+     * retirado era negro.
+     *
+     * @param item nodo que aporta la clave que se quiere eliminar
+     */
     @Override
     public void delete(Node item) {
         if (item == null) {
@@ -124,6 +151,7 @@ public class RedBlackTree implements Tree {
         }
     }
 
+    /** Repara las propiedades Red-Black después de insertar un nodo rojo. */
     private void fixAfterInsert(RBNode node) {
         while (node != root && colorOf(node.father) == Color.RED) {
             RBNode parent = node.father;
@@ -171,6 +199,7 @@ public class RedBlackTree implements Tree {
         root.color = Color.BLACK;
     }
 
+    /** Repara el balance de colores después de retirar un nodo negro. */
     private void fixAfterDelete(RBNode node, RBNode parent) {
         while (node != root && colorOf(node) == Color.BLACK) {
             if (parent == null) {
@@ -269,6 +298,7 @@ public class RedBlackTree implements Tree {
         }
     }
 
+    /** Reemplaza un nodo por otro y actualiza el enlace correspondiente. */
     private void transplant(RBNode oldNode, RBNode newNode) {
         if (oldNode.father == null) {
             root = newNode;
@@ -283,6 +313,7 @@ public class RedBlackTree implements Tree {
         }
     }
 
+    /** Encuentra el nodo de menor clave de una rama no vacía. */
     private RBNode minimum(RBNode node) {
         while (left(node) != null) {
             node = left(node);
@@ -291,6 +322,7 @@ public class RedBlackTree implements Tree {
         return node;
     }
 
+    /** Rota la rama hacia la izquierda alrededor del nodo indicado. */
     private void rotateLeft(RBNode pivot) {
         RBNode child = right(pivot);
         pivot.right = child.left;
@@ -313,6 +345,7 @@ public class RedBlackTree implements Tree {
         pivot.father = child;
     }
 
+    /** Rota la rama hacia la derecha alrededor del nodo indicado. */
     private void rotateRight(RBNode pivot) {
         RBNode child = left(pivot);
         pivot.left = child.right;
@@ -335,18 +368,22 @@ public class RedBlackTree implements Tree {
         pivot.father = child;
     }
 
+    /** Devuelve el hijo izquierdo o {@code null} si el nodo no existe. */
     private RBNode left(RBNode node) {
         return node == null ? null : (RBNode) node.left;
     }
 
+    /** Devuelve el hijo derecho o {@code null} si el nodo no existe. */
     private RBNode right(RBNode node) {
         return node == null ? null : (RBNode) node.right;
     }
 
+    /** Considera negro a un nodo inexistente, como requieren las reparaciones. */
     private Color colorOf(RBNode node) {
         return node == null ? Color.BLACK : node.color;
     }
 
+    /** Imprime el árbol en forma jerárquica e incluye el color de cada nodo. */
     @Override
     public void showTree() {
         System.out.print("\n");
@@ -358,6 +395,7 @@ public class RedBlackTree implements Tree {
         show(root, "", true);
     }
 
+    /** Imprime de forma recursiva una rama con sus niveles y colores. */
     private void show(RBNode node, String prefix, boolean last) {
         if (node == null) {
             return;
