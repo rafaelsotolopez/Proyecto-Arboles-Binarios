@@ -1,12 +1,47 @@
 # Proyecto de árboles binarios
 
-Programa de consola en Java para trabajar con árboles AVL, árboles Red-Black y árboles de expresiones aritméticas. El proyecto está organizado en paquetes para separar la interfaz de consola (`cli`), los modelos de nodos (`model`), las estructuras y algoritmos (`service`) y la lectura y presentación de datos (`util`).
+Aplicación interactiva de consola escrita en Java para explorar tres estructuras: árboles AVL, árboles Red-Black y árboles binarios de expresiones aritméticas. Los menús permiten operar con las estructuras durante una misma sesión, y el proyecto incluye documentación de la API generada con Javadoc.
 
 ## Requisitos
 
 - JDK 17 o posterior.
 - Una terminal con PowerShell, Bash u otro intérprete de comandos.
 - No se requiere Maven ni Gradle.
+
+## Funcionalidades
+
+### Árbol AVL
+
+- Insertar, buscar, eliminar y mostrar claves enteras.
+- Mantener el balance después de inserciones y eliminaciones mediante rotaciones simples y dobles.
+- Ignorar claves duplicadas.
+- Mostrar la estructura jerárquica del árbol.
+
+### Árbol Red-Black
+
+- Insertar, buscar, eliminar y mostrar claves enteras.
+- Reparar las propiedades del árbol mediante recoloreo y rotaciones.
+- Ignorar claves duplicadas y mostrar el color de cada nodo.
+
+### Árbol de expresiones aritméticas
+
+- Ingresar una expresión infija y visualizar su árbol binario.
+- Convertir la expresión a notación polaca inversa (RPN) mediante un recorrido postorden.
+- Evaluar la RPN con una pila y mostrar la secuencia y el resultado.
+- Reconocer números enteros y decimales, paréntesis y los operadores binarios `+`, `-`, `*`, `/` y `^`. La potencia se agrupa de derecha a izquierda.
+- Rechazar operadores unarios y multiplicación implícita. Para representar un número negativo, se puede escribir como una resta, por ejemplo, `0 - 3`.
+
+Las claves de búsqueda de AVL y Red-Black son enteros. Al regresar al menú principal y volver a entrar a un submenú, los datos permanecen disponibles durante la ejecución del programa.
+
+## Organización
+
+El código se separa por responsabilidad:
+
+- `src/cli/`: menús y flujo de interacción.
+- `src/model/`: nodos, enlaces y colores.
+- `src/service/`: algoritmos de árboles y evaluación de expresiones.
+- `src/util/`: lectura de entradas y presentación de menús.
+- `docs/api/`: documentación navegable de clases y métodos generada con Javadoc.
 
 ## Compilar y ejecutar
 
@@ -31,21 +66,13 @@ java -cp out Main
 
 Los archivos compilados se guardan en `out/`, que está excluido del control de versiones.
 
-## Uso
+## Documentación y videos
 
-El programa presenta un menú principal para elegir una estructura y regresar al menú anterior. Las claves de los árboles de búsqueda son números enteros. En el árbol Red-Black, las claves duplicadas se ignoran; la opción de mostrar indica el color de cada nodo.
+- [Documentación de la API](docs/api/index.html): paquetes, clases y métodos del proyecto.
+- [Explicación de la implementación](https://youtu.be/7oVT-t94ciM): recorrido detallado de las estructuras y sus algoritmos.
+- [Manual de usuario en video](https://youtu.be/QR3FPfvU4qM): navegación por los menús y uso de las operaciones.
 
-El evaluador de expresiones admite números enteros y decimales, paréntesis y los operadores binarios `+`, `-`, `*`, `/` y `^`. Respeta precedencia y asociatividad (la potencia es asociativa por la derecha). Por ejemplo, `3 + 4 * (2 - 1)` corresponde a la RPN `3 4 2 1 - * +` y su resultado es `7.0`. No admite operadores unarios ni multiplicación implícita, por lo que los negativos deben expresarse, por ejemplo, como `0 - 3`.
-
-## Estado de implementación
-
-- **Red-Black:** inserción, búsqueda, eliminación y visualización están conectadas al menú.
-- **AVL:** los algoritmos de inserción y eliminación están en `service/AVLTree.java`, pero las opciones del menú todavía no invocan esas operaciones; búsqueda y visualización también están pendientes.
-- **Expresiones aritméticas:** `service/ArithmeticExpressionTree.java` contiene tokenización, conversión a postfija, construcción del árbol, recorrido postorden y evaluación RPN. La interfaz de consola todavía no está conectada a esos métodos ni muestra el árbol.
-
-Por lo tanto, la experiencia completa de AVL y expresiones aún está en desarrollo. Esta sección describe el comportamiento comprobado en el código actual y debe actualizarse cuando se terminen de integrar esos menús.
-
-## Estructura del código
+## Estructura del repositorio
 
 ```text
 src/
@@ -54,4 +81,7 @@ src/
 ├── model/     # Nodos y colores
 ├── service/   # Árboles y algoritmos
 └── util/      # Impresión y lectura de entradas
+
+docs/
+└── api/       # Documentación Javadoc
 ```
